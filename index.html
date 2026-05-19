@@ -1,0 +1,618 @@
+<!doctype html>
+
+<html class="scroll-smooth" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Narmatha M.P. | UI/UX Designer &amp; Frontend Developer</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error-container": "#93000a",
+              "tertiary-fixed": "#e7dff6",
+              "primary-fixed": "#e2e0fc",
+              "on-tertiary-fixed-variant": "#494456",
+              "on-primary-fixed": "#1a1a2e",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#1a1c1c",
+              "surface-container-highest": "#e2e2e2",
+              "on-tertiary-container": "#878196",
+              "on-tertiary-fixed": "#1d1929",
+              "on-primary-fixed-variant": "#45455b",
+              "surface-container-low": "#f3f3f3",
+              error: "#ba1a1a",
+              "inverse-on-surface": "#f0f1f1",
+              "surface-container-lowest": "#ffffff",
+              "on-primary": "#ffffff",
+              "inverse-primary": "#c6c4df",
+              "surface-bright": "#f9f9f9",
+              "on-primary-container": "#83829b",
+              "error-container": "#ffdad6",
+              background: "#f9f9f9",
+              "on-secondary": "#ffffff",
+              "surface-container-high": "#e8e8e8",
+              "on-secondary-container": "#49278a",
+              primary: "#00000b",
+              "on-background": "#1a1c1c",
+              "surface-dim": "#dadada",
+              "tertiary-fixed-dim": "#cac3d9",
+              outline: "#78767d",
+              "tertiary-container": "#1e1a2a",
+              "surface-container": "#eeeeee",
+              "on-secondary-fixed-variant": "#533294",
+              tertiary: "#010009",
+              "on-error": "#ffffff",
+              "on-surface-variant": "#47464c",
+              "secondary-fixed-dim": "#d2bcff",
+              "secondary-container": "#b897ff",
+              "inverse-surface": "#2f3131",
+              "surface-variant": "#e2e2e2",
+              "on-secondary-fixed": "#25005a",
+              secondary: "#6b4bad",
+              "surface-tint": "#5d5c74",
+              surface: "#f9f9f9",
+              "primary-container": "#1a1a2e",
+              "secondary-fixed": "#eaddff",
+              "outline-variant": "#c8c5cd",
+              "primary-fixed-dim": "#c6c4df",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              "section-padding-desktop": "120px",
+              gutter: "24px",
+              "section-padding-mobile": "64px",
+              "container-max": "1200px",
+              unit: "8px",
+            },
+            fontFamily: {
+              "body-md": ["DM Sans"],
+              "label-caps": ["DM Sans"],
+              "display-lg": ["Playfair Display"],
+              "body-lg": ["DM Sans"],
+              "label-md": ["DM Sans"],
+              "headline-sm": ["Playfair Display"],
+              "headline-md": ["Playfair Display"],
+              "display-lg-mobile": ["Playfair Display"],
+            },
+            fontSize: {
+              "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+              "label-caps": [
+                "12px",
+                { lineHeight: "1", letterSpacing: "0.1em", fontWeight: "700" },
+              ],
+              "display-lg": [
+                "64px",
+                {
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+              "label-md": ["14px", { lineHeight: "1", fontWeight: "500" }],
+              "headline-sm": ["24px", { lineHeight: "1.4", fontWeight: "600" }],
+              "headline-md": ["32px", { lineHeight: "1.3", fontWeight: "600" }],
+              "display-lg-mobile": [
+                "40px",
+                { lineHeight: "1.2", fontWeight: "700" },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .reveal {
+        opacity: 0;
+        transform: translatey(20px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translatey(0);
+      }
+      .mesh-gradient {
+        background-color: #f9f9f9;
+        background-image:
+          radial-gradient(at 0% 0%, hsla(253, 16%, 90%, 1) 0, transparent 50%),
+          radial-gradient(at 50% 0%, hsla(225, 39%, 90%, 1) 0, transparent 50%),
+          radial-gradient(at 100% 0%, hsla(339, 49%, 90%, 1) 0, transparent 50%);
+        position: relative;
+      }
+      .grain-texture::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.03;
+        pointer-events: none;
+        background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBHWvEJrVgskVSV0BZGCiwLaAJDW-aw6Tu5-lJL35sNoSV2FTIVHTfCYeqQJeG1eq0l3Zj78HcPIxL6ph1I55iXLD-qPeqZlgyR0gzmcYhJ1zZsThtaZIOEgTj71Zd2-wjVpHcVi7vbVyIUc-LCDzAqeayXTY_kYcmAFxA6sFkmNhJKB89XyB_799lk4nB-oNryKTtB-_WlKV0T-UJArlapGnYblMsJaIA0_9ous-yXmQgMqrwZfPwXlgkqalm7Fu5QCuhUUQxbhqD2);
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+    <!-- TopAppBar -->
+    <header
+      class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-outline-variant/30"
+    >
+      <nav
+        class="flex justify-between items-center px-gutter py-unit w-full max-w-container-max mx-auto h-16"
+      >
+        <div class="flex items-center gap-2">
+          <span
+            class="material-symbols-outlined text-primary dark:text-on-primary-fixed"
+            data-icon="menu"
+            >menu</span
+          >
+          <span
+            class="font-headline-md text-headline-md text-primary dark:text-on-primary-fixed"
+            >Narmatha M.P.</span
+          >
+        </div>
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            class="font-label-caps text-label-caps text-secondary dark:text-secondary-fixed font-bold hover:text-secondary transition-colors duration-300"
+            href="#hero"
+            >HOME</a
+          >
+          <a
+            class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-container hover:text-secondary transition-colors duration-300"
+            href="#about"
+            >ABOUT</a
+          >
+          <a
+            class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-container hover:text-secondary transition-colors duration-300"
+            href="#works"
+            >WORKS</a
+          >
+          <a
+            class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-primary-container hover:text-secondary transition-colors duration-300"
+            href="#contact"
+            >CONTACT</a
+          >
+        </div>
+        <div class="flex items-center">
+          <span
+            class="material-symbols-outlined text-primary dark:text-on-primary-fixed"
+            data-icon="account_circle"
+            >account_circle</span
+          >
+        </div>
+      </nav>
+    </header>
+    <!-- Hero Section -->
+    <section
+      class="relative min-h-screen flex items-center justify-center pt-16 mesh-gradient grain-texture"
+      id="hero"
+    >
+      <div class="max-w-container-max mx-auto px-gutter text-center reveal">
+        <h1
+          class="font-display-lg text-display-lg text-primary mb-6 max-w-4xl mx-auto"
+        >
+          Turning ideas into simple, user-friendly digital experiences.
+        </h1>
+        <p
+          class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10"
+        >
+           I'm Narmatha M.P., an engineering student and aspiring UI/UX designer passionate about creating clean and intuitive interfaces. As a fresher, I’m eager to apply my theoretical knowledge to real-world projects and grow through hands-on experience.
+        </p>
+        <div class="flex justify-center gap-4">
+          <a
+            class="bg-primary text-on-primary px-8 py-4 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all duration-300"
+            href="#works"
+            >View Selected Works</a
+          >
+          <a
+            class="border border-secondary text-secondary px-8 py-4 rounded-lg font-label-md text-label-md hover:bg-secondary/5 transition-all duration-300"
+            href="#contact"
+            >Get in Touch</a
+          >
+        </div>
+      </div>
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+        <span
+          class="material-symbols-outlined text-outline"
+          data-icon="expand_more"
+          >expand_more</span
+        >
+      </div>
+    </section>
+    <!-- About Section -->
+    <section class="py-section-padding-desktop bg-surface" id="about">
+      <div class="max-w-container-max mx-auto px-gutter">
+        <div class="grid md:grid-cols-2 gap-20 items-center">
+          <div class="reveal">
+            <p class="font-label-caps text-label-caps text-secondary mb-4">
+  MY JOURNEY
+</p>
+
+<h2 class="font-headline-md text-headline-md text-primary mb-6">
+  Learning, designing, and growing every day.
+</h2>
+
+<div class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+  <p>
+    I am currently pursuing my engineering degree, with a strong interest in UI/UX design and frontend development. During my academic journey, I have built a foundation in design principles, user experience, and web technologies.
+  </p>
+
+  <p>
+    While I may not have professional work experience yet, I have worked on academic and personal projects that helped me understand how to design user-friendly and visually appealing interfaces.
+  </p>
+
+  <p>
+    I am actively looking for opportunities where I can apply my knowledge, learn from real-world challenges, and grow as a designer and developer.
+  </p>
+
+            
+            </div>
+          </div>
+          <div class="reveal delay-100 flex justify-center">
+            <div
+              class="relative w-full max-w-md aspect-square bg-secondary/10 rounded-full flex items-center justify-center overflow-hidden"
+            >
+              <img
+                alt="Abstract Art"
+                class="w-4/5 h-4/5 object-cover rounded-full grayscale hover:grayscale-0 transition-all duration-700"
+                data-alt="An abstract, high-end digital artwork featuring soft, organic 3D shapes in shades of lavender and muted violet. The composition is set against a clean, off-white background with professional studio lighting that creates gentle shadows and highlights. The aesthetic is sophisticated and minimalist, evoking a sense of calm, professional creativity and modern UI design excellence."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGvvz4WNpDQ39CwclxVD2YYnrTUqv4yIOSqIeh3Z7XBroINaoG182em40iNFF6Yjmp2hKB4Ed-7vOU_0zz2onTaShzzAr_tnnGS1IxrpDjq0eb-9sxoc7dScEI3RXTFh0k6phRLc5RcPMh2cqefFyhxP9RrHFO8VLl78vaOFuGJtEfUtV7wnwTS9yjvmRahUv0C_sVuMKJM4dwbID8GFBgrsf5FKF2hLgEJYALqmQfqoUc25dnJXKclvD7sgfkVBS2RsICccrno0yU"
+              />
+              <div
+                class="absolute inset-0 border-[1px] border-secondary/20 rounded-full scale-110"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Skills Section -->
+    <section class="py-24 border-y border-outline-variant/30 bg-surface-bright">
+      <div class="max-w-container-max mx-auto px-gutter reveal">
+        <p
+          class="font-label-caps text-label-caps text-center text-outline mb-10"
+        >
+          CORE COMPETENCIES
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <span
+            class="bg-tertiary-fixed text-secondary px-4 py-2 rounded-full font-label-md text-label-md border border-secondary/10"
+            >UI/UX Design</span
+          >
+          <span
+            class="bg-tertiary-fixed text-secondary px-4 py-2 rounded-full font-label-md text-label-md border border-secondary/10"
+            >Figma</span
+          >
+          <span
+            class="bg-tertiary-fixed text-secondary px-4 py-2 rounded-full font-label-md text-label-md border border-secondary/10"
+            >Canva</span
+          >
+          <span
+            class="bg-tertiary-fixed text-secondary px-4 py-2 rounded-full font-label-md text-label-md border border-secondary/10"
+            >HTML5</span
+          >
+          <span
+            class="bg-tertiary-fixed text-secondary px-4 py-2 rounded-full font-label-md text-label-md border border-secondary/10"
+            >CSS3</span
+          >
+          <span
+            class="bg-tertiary-fixed text-secondary px-4 py-2 rounded-full font-label-md text-label-md border border-secondary/10"
+            >JavaScript</span
+          >
+          <span
+            class="bg-tertiary-fixed text-secondary px-4 py-2 rounded-full font-label-md text-label-md border border-secondary/10"
+            >Tailwind CSS</span
+          >
+          <span
+            class="bg-tertiary-fixed text-secondary px-4 py-2 rounded-full font-label-md text-label-md border border-secondary/10"
+            >Prototyping</span
+          >
+        </div>
+      </div>
+    </section>
+    <!-- Selected Works -->
+    <section class="py-section-padding-desktop bg-surface" id="works">
+      <div class="max-w-container-max mx-auto px-gutter">
+        <div
+          class="flex flex-col md:flex-row justify-between items-end mb-16 reveal"
+        >
+          <div class="max-w-xl">
+            <p class="font-label-caps text-label-caps text-secondary mb-4">
+              PORTFOLIO
+            </p>
+            <h2 class="font-headline-md text-headline-md text-primary">
+              Selected digital works.
+            </h2>
+          </div>
+          <p
+            class="font-body-md text-body-md text-on-surface-variant hidden md:block"
+          >
+            01 — 03
+          </p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <div
+            class="group reveal bg-surface border border-outline-variant/30 hover:border-secondary/40 transition-all duration-500 overflow-hidden hover:-translate-y-2"
+          >
+            <div class="aspect-[4/5] overflow-hidden bg-surface-container">
+              <img
+                alt="WhatsApp Redesign"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                data-alt="A clean mobile UI redesign for a messaging application showcased on a high-end smartphone display. The interface features a minimalist lavender and white color palette with refined typography and soft-shadowed cards. The lighting is crisp and even, highlighting the sleek glass texture of the phone and the sophisticated, user-centric layout of the digital interface."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDQnH9h8zEsb6bWZEvAKkAGplPV3fD-y83iLSKJsw3IKZ7iqHDR0V31Nn_mhxFovdb-lkeKhUOunFUlvfhGng8oPbrQKTEo8i8Q6fCrkQawjzZrD5xgEexhaLw6u-4CDUsP28a2lb4hA3KZJ5p3ccR5xsy3MFge9DjJi8i8-YqlqEyYPBZaPK3zIzsN0wLMF0onwCbGFnH8bj2LzWl35IBjdqAHrECUR02NtiAa44tlrArY2-n7h3tZfibd4ns4GlLEoM05wwBbO5O"
+              />
+            </div>
+            <div
+              class="p-8 border-l-4 border-secondary/0 group-hover:border-secondary transition-all duration-300"
+            >
+              <span
+                class="font-label-caps text-[10px] text-secondary tracking-widest bg-secondary/10 px-2 py-1 mb-4 inline-block"
+                >REDESIGN</span
+              >
+              <h3 class="font-headline-sm text-headline-sm text-primary mb-2">
+                WhatsApp Redesign
+              </h3>
+              <p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                Reimagining global communication with a focus on focused
+                messaging and cognitive load reduction.
+              </p>
+              <a
+                class="flex items-center gap-2 font-label-md text-label-md text-primary group/link"
+                href="#"
+              >
+                Case Study
+                <span
+                  class="material-symbols-outlined text-sm group-hover/link:translate-x-1 transition-transform"
+                  data-icon="arrow_forward"
+                  >arrow_forward</span
+                >
+              </a>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div
+            class="group reveal delay-100 bg-surface border border-outline-variant/30 hover:border-secondary/40 transition-all duration-500 overflow-hidden hover:-translate-y-2"
+          >
+            <div class="aspect-[4/5] overflow-hidden bg-surface-container">
+              <img
+                alt="Deepfake Detection"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                data-alt="A sophisticated dashboard interface for an AI-powered detection software, featuring complex data visualizations and neural network maps. The design uses a dark-themed aesthetic with vibrant violet and cyan neon accents that glow softly against a deep charcoal background. The mood is high-tech and secure, emphasizing advanced security protocols and analytical precision in a modern digital workspace."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvFmBsPeEwO9syDGnT0KBuw3tQZ346e6iG5ooaVt9nY7Nxas1ucqKDLrdu-A1Bhm8h8TdwHLkRZJIIE-maMJMTefbttfaPcqy0yeUk6eGzhtqNW9ru-MMtwxoKmUMgvLZOMMwNCtz8Dux3VWaf41RFa2ARAj4kg88MtaSOkJpLMspBypr02wPu2wJorMe-zwptwbPBYT4XZhQdt3Fhs0T93N9-TIjzJb31vM2s3D_H2qOFKsUs-zV2aBXAUdi_gVWSQ_hZh0dau4Nw"
+              />
+            </div>
+            <div
+              class="p-8 border-l-4 border-secondary/0 group-hover:border-secondary transition-all duration-300"
+            >
+              <span
+                class="font-label-caps text-[10px] text-secondary tracking-widest bg-secondary/10 px-2 py-1 mb-4 inline-block"
+                >AI / PRODUCT</span
+              >
+              <h3 class="font-headline-sm text-headline-sm text-primary mb-2">
+                Deepfake Detection
+              </h3>
+              <p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                Designing a complex analytical dashboard for security
+                specialists to verify digital media authenticity.
+              </p>
+              <a
+                class="flex items-center gap-2 font-label-md text-label-md text-primary group/link"
+                href="#"
+              >
+                Case Study
+                <span
+                  class="material-symbols-outlined text-sm group-hover/link:translate-x-1 transition-transform"
+                  data-icon="arrow_forward"
+                  >arrow_forward</span
+                >
+              </a>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div
+            class="group reveal delay-200 bg-surface border border-outline-variant/30 hover:border-secondary/40 transition-all duration-500 overflow-hidden hover:-translate-y-2"
+          >
+            <div class="aspect-[4/5] overflow-hidden bg-surface-container">
+              <img
+                alt="Luxury Retail Portal"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                data-alt="An elegant e-commerce website for a high-end luxury fashion brand, displayed on a sleek laptop screen. The design utilizes generous white space, bold serif typography, and professional high-fashion photography. The color scheme is a sophisticated blend of cream, gold, and deep charcoal, creating an editorial feel that emphasizes the exclusivity and quality of the luxury products."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdwga6ICo-Hq76OboVwF0SyoiQcs91vAxM9GuGjrlh6P-531KnKqNpaUWAltP2CYu9RYVDeQMYpn7ca3esevKTyISL4iYCimZnBkKv6gUod5MXEisxxY5tZUM0sP9-9ZGeEdp9WbQqgO5rJ26CFLAsKeIuwY9NanOjk-DJw1g6R6qPliK_VHVvrUaojpUR3Vpdvn2p5tdAWWLNqZILAxuR7LKAXH41KKk_MV7NCqJzIGHt9kglBj7bE5bLcMWFYlg2zVbYakjH2MvH"
+              />
+            </div>
+            <div
+              class="p-8 border-l-4 border-secondary/0 group-hover:border-secondary transition-all duration-300"
+            >
+              <span
+                class="font-label-caps text-[10px] text-secondary tracking-widest bg-secondary/10 px-2 py-1 mb-4 inline-block"
+                >E-COMMERCE</span
+              >
+              <h3 class="font-headline-sm text-headline-sm text-primary mb-2">
+                Luxury Retail Portal
+              </h3>
+              <p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                An editorial-first shopping experience for a high-fashion
+                boutique, blending commerce with storytelling.
+              </p>
+              <a
+                class="flex items-center gap-2 font-label-md text-label-md text-primary group/link"
+                href="#"
+              >
+                Case Study
+                <span
+                  class="material-symbols-outlined text-sm group-hover/link:translate-x-1 transition-transform"
+                  data-icon="arrow_forward"
+                  >arrow_forward</span
+                >
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Contact Section -->
+<section
+  class="py-section-padding-desktop bg-surface relative overflow-hidden"
+  id="contact"
+>
+  <div class="max-w-container-max mx-auto px-gutter relative z-10 reveal">
+    <div
+      class="bg-tertiary-fixed rounded-2xl p-12 md:p-24 text-center max-w-4xl mx-auto border border-secondary/10 shadow-sm shadow-secondary/5"
+    >
+      <p class="font-label-caps text-label-caps text-secondary mb-6">
+        HAVE A PROJECT IN MIND?
+      </p>
+      <h2
+        class="font-display-lg text-headline-md md:text-display-lg text-primary mb-8"
+      >
+        Let's create something extraordinary together.
+      </h2>
+             <!-- CONTACT FORM -->
+      <form
+        action="mailto:your-email@gmail.com"
+        method="POST"
+        enctype="text/plain"
+        class="space-y-6 max-w-xl mx-auto"
+      >
+        <input
+          type="text"
+          name="Name"
+          placeholder="Your Name"
+          required
+          class="w-full p-4 border border-outline-variant rounded-lg"
+        />
+
+        <input
+          type="email"
+          name="Email"
+          placeholder="Your Email"
+          required
+          class="w-full p-4 border border-outline-variant rounded-lg"
+        />
+
+        <textarea
+          name="Message"
+          placeholder="Your Message"
+          rows="5"
+          required
+          class="w-full p-4 border border-outline-variant rounded-lg"
+        ></textarea>
+
+        <button
+          type="submit"
+          class="bg-primary text-on-primary px-10 py-4 rounded-lg font-label-md hover:opacity-90 transition-all"
+        >
+          Send Message
+        </button>
+      </form>
+            <p class="mt-6 text-sm text-on-surface-variant">
+        Or email directly at:
+        <a href="mailto:your-email@gmail.com" class="text-secondary font-semibold">
+          mpnarmatha18@gmail.com
+        </a>
+      </p>
+    </div>
+  </div>
+</section>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Decoration -->
+      <div
+        class="absolute -bottom-24 -right-24 w-96 h-96 bg-secondary/5 rounded-full blur-3xl"
+      ></div>
+      <div
+        class="absolute -top-24 -left-24 w-96 h-96 bg-primary/5 rounded-full blur-3xl"
+      ></div>
+    </section>
+    <!-- Footer -->
+    <footer
+      class="bg-surface dark:bg-surface-dim border-t border-outline-variant/30 w-full py-section-padding-mobile"
+    >
+      <div
+        class="max-w-container-max mx-auto px-gutter text-center flex flex-col md:flex-row justify-between items-center gap-8"
+      >
+        <span
+          class="font-label-caps text-label-caps tracking-widest text-on-surface dark:text-on-surface-variant"
+        >
+          © 2024 Narmatha M.P. • UI/UX Designer &amp; Frontend Developer
+        </span>
+        <div class="flex gap-8">
+          <a
+            class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-opacity duration-300"
+            href="https://www.linkedin.com/in/narmatha-m-p"
+            >LinkedIn</a
+          >
+          <a
+            class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-opacity duration-300"
+            href=""
+            >Email</a
+          >
+          <a
+            class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-opacity duration-300"
+            href="https://github.com/NarmathaMP"
+            >GitHub</a
+          >
+        </div>
+      </div>
+    </footer>
+    <script>
+      // Simple scroll reveal animation
+      function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+          var windowHeight = window.innerHeight;
+          var elementTop = reveals[i].getBoundingClientRect().top;
+          var elementVisible = 150;
+          if (elementTop < windowHeight - elementVisible) {
+            reveals[i].classList.add("active");
+          }
+        }
+      }
+
+      window.addEventListener("scroll", reveal);
+      // Trigger once on load
+      window.addEventListener("load", reveal);
+
+      // Header scroll effect
+      window.addEventListener("scroll", function () {
+        const header = document.querySelector("header");
+        if (window.scrollY > 50) {
+          header.classList.add("shadow-sm");
+        } else {
+          header.classList.remove("shadow-sm");
+        }
+      });
+    </script>
+  </body>
+</html>
